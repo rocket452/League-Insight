@@ -9,6 +9,11 @@ if (!RIOT_API_KEY) {
   throw new Error('RIOT_API_KEY environment variable is required');
 }
 
+// Debug: Show first 10 characters of API key to verify it's loaded
+console.log('🔑 API Key loaded:', RIOT_API_KEY?.substring(0, 10) + '...');
+console.log('🔑 Key format valid:', RIOT_API_KEY?.startsWith('RGAPI-') ? '✅ YES' : '❌ NO - Should start with RGAPI-');
+console.log('🔑 Key length:', RIOT_API_KEY?.length, 'characters');
+
 const regionMapping = {
   'na1': 'americas',
   'euw1': 'europe',
